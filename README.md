@@ -1,9 +1,7 @@
-# 🍳 SmartRecipe
+# 🍳 SmartRecipe by Dreshney Masunga
 
-Welcome to **SmartRecipe**, an intelligent recipe finder application that helps you discover amazing meals you can create with the ingredients you already have. This project was beautifully crafted by **Dreshney Masunga**.
+Welcome to **SmartRecipe**, an intelligent recipe application that transforms your pantry's contents into culinary possibilities. Powered by AI, this app helps you discover delicious meals you can create with the ingredients you already have.
 
-![SmartRecipe Banner](https://placehold.co/1200x400.png?text=SmartRecipe+App)
-*<p align="center">Replace this placeholder with a screenshot of your app!</p>*
 
 ---
 
@@ -11,9 +9,9 @@ Welcome to **SmartRecipe**, an intelligent recipe finder application that helps 
 
 SmartRecipe is designed with a "less is more" philosophy, wrapped in a sophisticated and luxurious dark theme. The goal was to create an interface that feels both professional and inspiring, making your recipe discovery journey a delight.
 
-- **Color Palette**: A deep, dark background contrasted with a vibrant primary color creates a visually stunning and easy-to-read interface, even in low-light conditions.
-- **Typography**: We use a combination of the elegant `Playfair Display` for headlines and the clean `Inter` for body text, ensuring perfect readability and a touch of class.
-- **Layout**: A clean, card-based layout keeps information organized and scannable. Generous spacing and subtle animations provide a fluid and intuitive user experience.
+-   **Color Palette**: A deep, dark background contrasted with a vibrant primary color creates a visually stunning and easy-to-read interface, even in low-light conditions.
+-   **Typography**: We use a combination of the elegant `Playfair Display` for headlines and the clean `Inter` for body text, ensuring perfect readability and a touch of class.
+-   **Layout**: A clean, card-based layout keeps information organized and scannable. Generous spacing and subtle animations provide a fluid and intuitive user experience.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/>
@@ -32,15 +30,15 @@ SmartRecipe leverages the power of AI to act as your personal chef. The workflow
 graph TD
     A[Start] --> B{Enter Your Ingredients};
     B --> C{Get AI Suggestions?};
-    C -->|Yes| D[AI suggests complementary items];
+    C -- "Yes" --> D[AI suggests complementary items];
     D --> E[Add to your list];
-    C -->|No| F[Click "Find Recipes"];
+    C -- "No" --> F["Click 'Find Recipes'"];
     E --> F;
-    F --> G[⚡️ AI Generates Recipes];
+    F --> G["⚡️ AI Generates Recipes"];
     G --> H[Display Results];
     H --> I{Filter & Sort};
-    I --> J[Click on a Recipe Card];
-    J --> K[📖 View Full Recipe in a Modal];
+    I --> J["Click on a Recipe Card"];
+    J --> K["📖 View Full Recipe in a Modal"];
     K --> L[End];
 
     style A fill:#0A0A0A,stroke:#333,stroke-width:2px,color:#fff
@@ -52,7 +50,7 @@ graph TD
 1.  **Your Pantry, Your Rules**: Start by entering the ingredients you have on hand in the "Your Pantry" section.
 2.  **AI-Powered Suggestions**: Not sure what else you might need? Click the "AI Suggestions" button, and our AI will recommend other ingredients that would go well with what you already have.
 3.  **Find Recipes**: Once your list is ready, hit "Find Recipes". The app sends your ingredients to a backend powered by **Google's Genkit AI**.
-4.  **Delicious Results**: The AI analyzes your list and returns a curated collection of 3-6 creative and delicious recipes, complete with stunning images, nutritional information, and step-by-step instructions.
+4.  **Delicious Results**: The AI analyzes your list and returns a curated collection of creative and delicious recipes, complete with stunning images, nutritional information, and step-by-step instructions.
 5.  **Refine Your Search**: Use the powerful filtering options to narrow down the results by cuisine, diet (Vegan, Gluten-Free, etc.), or even maximum calorie count.
 6.  **Dive In**: Click on any recipe card to open a beautiful, detailed view with everything you need to know to get cooking.
 
@@ -62,14 +60,14 @@ graph TD
 
 This application is built with a modern, robust, and scalable tech stack:
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **UI Library**: [React](https://reactjs.org/)
-- **AI Integration**: [Google's Genkit](https://firebase.google.com/docs/genkit)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components**: [ShadCN UI](https://ui.shadcn.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Type Checking**: [TypeScript](https://www.typescriptlang.org/)
+-   **Framework**: [Next.js](https://nextjs.org/) (App Router)
+-   **UI Library**: [React](https://reactjs.org/)
+-   **AI Integration**: [Google's Genkit](https://firebase.google.com/docs/genkit)
+-   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+-   **UI Components**: [ShadCN UI](https://ui.shadcn.com/)
+-   **Icons**: [Lucide React](https://lucide.dev/)
+-   **Type Checking**: [TypeScript](https://www.typescriptlang.org/)
 
 ---
 
-Thank you for checking out SmartRecipe! 💖
+Thank you for checking out SmartRecipe! This project was beautifully crafted by **Dreshney Masunga**. 💖
