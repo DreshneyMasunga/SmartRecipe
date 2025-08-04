@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Recipe } from '@/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Utensils, Zap, Heart, Flame, Wheat, Leaf, Star } from 'lucide-react';
+import { Utensils, Zap, Flame, Wheat, Leaf, Star, Clock } from 'lucide-react';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -19,24 +19,25 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
   }
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group bg-card/50 hover:bg-card/90 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group bg-secondary/30 hover:bg-secondary/80 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 border-primary/10">
       <CardHeader className="p-0">
         <div className="relative w-full h-56 overflow-hidden">
           <Image
-            src={recipe.image}
+            src={`https://source.unsplash.com/800x600/?${recipe.image}`}
             alt={recipe.title}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-110"
-            data-ai-hint="recipe food"
+            data-ai-hint={recipe.image}
           />
            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-           <div className="absolute bottom-4 left-4 flex items-center gap-1.5">
+           <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-background/70 backdrop-blur-sm px-3 py-1 rounded-full">
              <Star className="w-5 h-5 text-primary" fill="currentColor" />
              <span className="text-white font-bold text-lg">{recipe.likes}</span>
            </div>
         </div>
         <div className="p-4">
           <CardTitle className="text-xl leading-tight font-headline">{recipe.title}</CardTitle>
+          <CardDescription className="mt-2 text-muted-foreground line-clamp-2">{recipe.description}</CardDescription>
         </div>
       </CardHeader>
       <CardContent className="flex-grow p-4 pt-0">
@@ -49,15 +50,19 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 <Zap className="w-4 h-4 mr-2 text-primary/80" />
                 <span>{recipe.protein} protein</span>
             </div>
-            <div className="flex items-center col-span-2">
+            <div className="flex items-center">
                 <Utensils className="w-4 h-4 mr-2 text-primary/80" />
-                <span>{recipe.usedIngredientCount} included, {recipe.missedIngredientCount} missing</span>
+                <span>{recipe.ingredients.length} ingredients</span>
+            </div>
+            <div className="flex items-center">
+                <Clock className="w-4 h-4 mr-2 text-primary/80" />
+                <span>{recipe.instructions.length * 5} min</span>
             </div>
         </div>
       </CardContent>
       <CardFooter className="flex flex-wrap gap-2 p-4 pt-0">
         {recipe.cuisine.map((c, i) => (
-          <Badge key={`${c}-${i}`} variant="outline" className="capitalize border-primary/50 text-primary/80">{c}</Badge>
+          <Badge key={`${c}-${i}`} variant="outline" className="capitalize border-primary/50 text-primary">{c}</Badge>
         ))}
         {recipe.diets.map((d, i) => (
           <Badge key={`${d}-${i}`} variant="secondary" className="capitalize flex items-center">{getDietIcon(d)}{d}</Badge>

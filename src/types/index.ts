@@ -1,13 +1,9 @@
 export interface Recipe {
-  id: number;
   title: string;
+  description: string;
   image: string;
-  imageType: string;
-  usedIngredientCount: number;
-  missedIngredientCount: number;
-  missedIngredients: Ingredient[];
-  usedIngredients: Ingredient[];
-  unusedIngredients: Ingredient[];
+  ingredients: string[];
+  instructions: string[];
   likes: number;
   calories: number;
   protein: string;
@@ -15,19 +11,6 @@ export interface Recipe {
   carbs: string;
   cuisine: string[];
   diets: string[];
-}
-
-export interface Ingredient {
-  id: number;
-  amount: number;
-  unit: string;
-  unitLong: string;
-  unitShort: string;
-  aisle: string;
-  name: string;
-  original: string;
-  originalName: string;
-  image: string;
 }
 
 export type Filters = {

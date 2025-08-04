@@ -9,8 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { X, Search, Sparkles, Loader2, ListFilter, Salad } from 'lucide-react';
 import { RecipeCard } from './recipe-card';
 import type { Recipe, Filters } from '@/types';
-import { getAISuggestions } from '@/lib/actions';
-import { fetchRecipes, getAvailableCuisines, getAvailableDiets } from '@/lib/api';
+import { getAISuggestions, findRecipesByIngredients } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Slider } from './ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
@@ -22,11 +21,14 @@ const initialFilters: Filters = {
   diet: 'all',
   cuisine: 'all',
   excludeIngredients: [],
-  maxCalories: 2000,
+  maxCalories: 5000,
 };
 
+const allCuisines = ["Italian", "Mexican", "American", "Chinese", "Indian", "Japanese", "Thai", "French", "Greek", "Spanish", "Mediterranean"];
+const allDiets = ["Vegetarian", "Vegan", "Gluten-Free", "Keto", "Paleo", "Pescatarian"];
+
 export default function RecipeFinderPage() {
-  const [ingredients, setIngredients] = useState<string[]>(['pasta', 'tomatoes']);
+  const [ingredients, setIngredients] = useState<string[]>(['pasta', 'tomatoes', 'basil']);
   const [ingredientInput, setIngredientInput] = useState('');
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>([]);
@@ -38,8 +40,9 @@ export default function RecipeFinderPage() {
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
 
   const { toast } = useToast();
-  const availableCuisines = useMemo(() => getAvailableCuisines(), []);
-  const availableDiets = useMemo(() => getAvailableDiets(), []);
+  const availableCuisines = useMemo(() => allCuisines, []);
+  const availableDiets = useMemo(() => allDiets, []);
+
 
   const handleAddIngredient = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && ingredientInput.trim()) {
@@ -83,9 +86,19 @@ export default function RecipeFinderPage() {
     setIsLoading(true);
     setRecipes([]);
     setFilteredRecipes([]);
+    setAiSuggestions([]);
     try {
-      const fetchedRecipes = await fetchRecipes(ingredients);
-      setRecipes(fetchedRecipes);
+      const result = await findRecipesByIngredients({ ingredients: ingredients.join(', ') });
+      if ('error' in result) {
+        toast({
+          title: 'Error',
+          description: result.error,
+          variant: 'destructive',
+        });
+        setRecipes([]);
+      } else {
+        setRecipes(result.recipes);
+      }
     } catch (error) {
       toast({
         title: 'Error',
@@ -105,10 +118,10 @@ export default function RecipeFinderPage() {
     setIsAISuggesting(true);
     setAiSuggestions([]);
     const result = await getAISuggestions({ ingredients: ingredients.join(', ') });
-    if (Array.isArray(result)) {
-        setAiSuggestions(result.filter(s => !ingredients.includes(s)));
-    } else {
+    if ('error' in result) {
         toast({ title: 'AI Suggestion Error', description: result.error, variant: 'destructive' });
+    } else {
+        setAiSuggestions(result.filter(s => !ingredients.includes(s)));
     }
     setIsAISuggesting(false);
   };
@@ -128,18 +141,17 @@ export default function RecipeFinderPage() {
         tempRecipes = tempRecipes.filter(r => r.title.toLowerCase().includes(filters.query.toLowerCase()));
       }
       if (filters.diet !== 'all') {
-        tempRecipes = tempRecipes.filter(r => r.diets.includes(filters.diet));
+        tempRecipes = tempRecipes.filter(r => r.diets.map(d => d.toLowerCase()).includes(filters.diet.toLowerCase()));
       }
       if (filters.cuisine !== 'all') {
-        tempRecipes = tempRecipes.filter(r => r.cuisine.includes(filters.cuisine));
+        tempRecipes = tempRecipes.filter(r => r.cuisine.map(c => c.toLowerCase()).includes(filters.cuisine.toLowerCase()));
       }
-      if (filters.maxCalories < 2000) {
+      if (filters.maxCalories < 5000) {
         tempRecipes = tempRecipes.filter(r => r.calories <= filters.maxCalories);
       }
       if (filters.excludeIngredients.length > 0) {
           tempRecipes = tempRecipes.filter(r => 
-              !r.missedIngredients.some(i => filters.excludeIngredients.includes(i.name.toLowerCase())) &&
-              !r.usedIngredients.some(i => filters.excludeIngredients.includes(i.name.toLowerCase()))
+              !r.ingredients.some(i => filters.excludeIngredients.includes(i.toLowerCase()))
           );
       }
       setFilteredRecipes(tempRecipes);
@@ -154,7 +166,7 @@ export default function RecipeFinderPage() {
 
   const renderSidebar = () => (
     <aside className="space-y-8">
-        <Card className="bg-card/50 border-border/50">
+        <Card className="bg-secondary/30 border-primary/20">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-2xl font-headline"><Salad className="text-primary"/> Your Pantry</CardTitle>
                 <CardDescription>Add the ingredients you have on hand.</CardDescription>
@@ -191,20 +203,20 @@ export default function RecipeFinderPage() {
         </Card>
 
         {aiSuggestions.length > 0 && (
-          <Card className="animate-in fade-in-50 bg-card/50 border-border/50">
+          <Card className="animate-in fade-in-50 bg-secondary/30 border-primary/20">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">AI Suggestions</CardTitle>
               <CardDescription>Click to add these to your pantry.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {aiSuggestions.map((s, i) => (
-                <Badge key={`${s}-${i}`} onClick={() => addSuggestionToIngredients(s)} variant="outline" className="cursor-pointer hover:bg-primary/80 hover:text-primary-foreground capitalize text-base py-1 px-3 border-primary/50 text-primary/80 transition-colors">{s}</Badge>
+                <Badge key={`${s}-${i}`} onClick={() => addSuggestionToIngredients(s)} variant="outline" className="cursor-pointer hover:bg-primary/80 hover:text-primary-foreground capitalize text-base py-1 px-3 border-primary text-primary transition-colors">{s}</Badge>
               ))}
             </CardContent>
           </Card>
         )}
         
-        <Card className="bg-card/50 border-border/50">
+        <Card className="bg-secondary/30 border-primary/20">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-2xl font-headline"><ListFilter className="text-primary" /> Filters</CardTitle>
                 <CardDescription>Refine your recipe search.</CardDescription>
@@ -238,7 +250,7 @@ export default function RecipeFinderPage() {
                 </div>
                 <div className="space-y-3">
                     <Label>Max Calories: <span className="font-bold text-primary">{filters.maxCalories} kcal</span></Label>
-                    <Slider defaultValue={[2000]} max={2000} step={50} onValueChange={([val]) => setFilters(f => ({...f, maxCalories: val}))} />
+                    <Slider defaultValue={[5000]} max={5000} step={50} onValueChange={([val]) => setFilters(f => ({...f, maxCalories: val}))} />
                 </div>
                 <div className="space-y-2">
                     <Label>Exclude Ingredients</Label>
@@ -260,8 +272,8 @@ export default function RecipeFinderPage() {
   );
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-background to-black/50">
-      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border/50">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-background to-[#0A0A0A]">
+      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-primary/20">
         <div className="container mx-auto flex items-center justify-between p-4">
             <div className="flex items-center gap-3">
                 <ChefHatIcon className="w-10 h-10 text-primary" />
@@ -281,7 +293,7 @@ export default function RecipeFinderPage() {
                 {isLoading ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                         {Array.from({ length: 6 }).map((_, i) => (
-                           <Card key={i} className="bg-card/50">
+                           <Card key={i} className="bg-secondary/30">
                                <CardHeader className="p-0">
                                    <Skeleton className="h-56 w-full" />
                                </CardHeader>
@@ -294,13 +306,13 @@ export default function RecipeFinderPage() {
                         ))}
                     </div>
                 ) : filteredRecipes.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                        {filteredRecipes.map(recipe => (
-                        <RecipeCard key={recipe.id} recipe={recipe} />
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 animate-in fade-in-50">
+                        {filteredRecipes.map((recipe, i) => (
+                        <RecipeCard key={`${recipe.title}-${i}`} recipe={recipe} />
                         ))}
                     </div>
                 ) : (
-                    <div className="text-center py-20 border-2 border-dashed border-border/50 rounded-xl bg-card/20">
+                    <div className="text-center py-20 border-2 border-dashed border-primary/20 rounded-xl bg-secondary/20">
                         <h3 className="text-2xl font-semibold font-headline">No Recipes Found</h3>
                         <p className="text-muted-foreground mt-2">Try changing your ingredients or filters.</p>
                         <Button onClick={handleSearch} className="mt-6">
@@ -311,9 +323,9 @@ export default function RecipeFinderPage() {
             </section>
         </div>
       </main>
-      <footer className="w-full mt-24 py-8 border-t border-border/50">
+      <footer className="w-full mt-24 py-8 border-t border-primary/20">
           <div className="container mx-auto text-center text-muted-foreground text-sm">
-            <p>&copy; {new Date().getFullYear()} SmartRecipe. All Rights Reserved. Created with ❤️.</p>
+            <p>&copy; {new Date().getFullYear()} SmartRecipe. All Rights Reserved. Created with ❤️ in Firebase Studio.</p>
           </div>
       </footer>
     </div>
