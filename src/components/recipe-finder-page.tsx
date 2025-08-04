@@ -268,7 +268,7 @@ export default function RecipeFinderPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-background to-[#0A0A0A]">
-      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-primary/20">
+      <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md border-b border-primary/20">
         <div className="container mx-auto flex items-center justify-between p-4">
             <div className="flex items-center gap-3">
                 <ChefHatIcon className="w-10 h-10 text-primary" />
@@ -310,9 +310,6 @@ export default function RecipeFinderPage() {
                     <div className="text-center py-20 border-2 border-dashed border-primary/20 rounded-xl bg-secondary/20">
                         <h3 className="text-2xl font-semibold font-headline">No Recipes Found</h3>
                         <p className="text-muted-foreground mt-2">Try adding some ingredients and searching for recipes.</p>
-                        <Button onClick={handleSearch} className="mt-6">
-                           <Search className="mr-2" /> Try Searching Again
-                        </Button>
                     </div>
                 )}
             </section>
