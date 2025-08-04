@@ -28,14 +28,14 @@ const allCuisines = ["Italian", "Mexican", "American", "Chinese", "Indian", "Jap
 const allDiets = ["Vegetarian", "Vegan", "Gluten-Free", "Keto", "Paleo", "Pescatarian"];
 
 export default function RecipeFinderPage() {
-  const [ingredients, setIngredients] = useState<string[]>(['pasta', 'tomatoes', 'basil']);
+  const [ingredients, setIngredients] = useState<string[]>([]);
   const [ingredientInput, setIngredientInput] = useState('');
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>([]);
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [excludeIngredientInput, setExcludeIngredientInput] = useState('');
   
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isAISuggesting, setIsAISuggesting] = useState(false);
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
 
@@ -158,11 +158,6 @@ export default function RecipeFinderPage() {
     };
     applyFilters();
   }, [recipes, filters]);
-
-  useEffect(() => {
-    handleSearch();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const renderSidebar = () => (
     <aside className="space-y-8">
@@ -314,7 +309,7 @@ export default function RecipeFinderPage() {
                 ) : (
                     <div className="text-center py-20 border-2 border-dashed border-primary/20 rounded-xl bg-secondary/20">
                         <h3 className="text-2xl font-semibold font-headline">No Recipes Found</h3>
-                        <p className="text-muted-foreground mt-2">Try changing your ingredients or filters.</p>
+                        <p className="text-muted-foreground mt-2">Try adding some ingredients and searching for recipes.</p>
                         <Button onClick={handleSearch} className="mt-6">
                            <Search className="mr-2" /> Try Searching Again
                         </Button>
