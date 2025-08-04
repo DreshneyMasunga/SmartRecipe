@@ -4,7 +4,7 @@ import { suggestMissingIngredients, SuggestMissingIngredientsInput } from '@/ai/
 
 export async function getAISuggestions(data: SuggestMissingIngredientsInput) {
     try {
-        const result = await suggestMissingingredients(data);
+        const result = await suggestMissingIngredients(data);
         if (result && result.suggestedIngredients) {
             return result.suggestedIngredients.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
         }

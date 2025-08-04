@@ -4,7 +4,7 @@ const mockRecipes: Recipe[] = [
   {
     id: 716429,
     title: 'Pasta with Garlic, Scallions, Cauliflower & Breadcrumbs',
-    image: 'https://placehold.co/636x393.png',
+    image: 'https://placehold.co/600x400.png',
     imageType: 'jpg',
     usedIngredientCount: 2,
     missedIngredientCount: 3,
@@ -29,7 +29,7 @@ const mockRecipes: Recipe[] = [
   {
     id: 641803,
     title: 'Easy & Delish! ~ Apple Crumble',
-    image: 'https://placehold.co/636x393.png',
+    image: 'https://placehold.co/600x400.png',
     imageType: 'jpg',
     usedIngredientCount: 1,
     missedIngredientCount: 4,
@@ -54,7 +54,7 @@ const mockRecipes: Recipe[] = [
   {
     id: 673463,
     title: 'Slow Cooker Potato and Leak Soup',
-    image: 'https://placehold.co/636x393.png',
+    image: 'https://placehold.co/600x400.png',
     imageType: 'jpg',
     usedIngredientCount: 1,
     missedIngredientCount: 4,
@@ -79,7 +79,7 @@ const mockRecipes: Recipe[] = [
   {
     id: 715497,
     title: 'Berry Banana Breakfast Smoothie',
-    image: 'https://placehold.co/636x393.png',
+    image: 'https://placehold.co/600x400.png',
     imageType: 'jpg',
     usedIngredientCount: 2,
     missedIngredientCount: 1,
@@ -102,7 +102,7 @@ const mockRecipes: Recipe[] = [
   {
     id: 1098357,
     title: 'Spicy Vegan Chili',
-    image: 'https://placehold.co/636x393.png',
+    image: 'https://placehold.co/600x400.png',
     imageType: 'jpg',
     usedIngredientCount: 2,
     missedIngredientCount: 6,
@@ -133,10 +133,10 @@ const mockRecipes: Recipe[] = [
 export const fetchRecipes = async (ingredients: string[]): Promise<Recipe[]> => {
   console.log('Fetching recipes for:', ingredients);
   // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 1000));
 
   if (ingredients.length === 0) {
-    return [];
+    return mockRecipes;
   }
 
   // Simple mock logic: filter recipes that use at least one of the provided ingredients.
