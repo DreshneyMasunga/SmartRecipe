@@ -19,6 +19,8 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     if (diet.toLowerCase().includes('gluten free')) return <Wheat className="w-4 h-4 mr-1 text-yellow-600" />;
     return null;
   }
+  
+  const encodedImageQuery = encodeURIComponent(recipe.image);
 
   return (
     <Dialog>
@@ -27,7 +29,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           <CardHeader className="p-0">
             <div className="relative w-full h-56 overflow-hidden">
               <Image
-                src={`https://source.unsplash.com/800x600/?${recipe.image}`}
+                src={`https://source.unsplash.com/800x600/?${encodedImageQuery}`}
                 alt={recipe.title}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -80,7 +82,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             <DialogHeader className="p-0 mb-4">
               <div className="relative w-full h-64 md:h-80 rounded-lg overflow-hidden mb-6">
                 <Image
-                  src={`https://source.unsplash.com/1200x800/?${recipe.image}`}
+                  src={`https://source.unsplash.com/1200x800/?${encodedImageQuery}`}
                   alt={recipe.title}
                   fill
                   className="object-cover"
@@ -88,7 +90,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
               </div>
-              <DialogTitle className="text-4xl font-headline leading-tight absolute bottom-4 left-6 text-white">{recipe.title}</DialogTitle>
+              <DialogTitle className="text-4xl font-headline leading-tight absolute bottom-6 left-6 text-white">{recipe.title}</DialogTitle>
             </DialogHeader>
 
             <DialogDescription className="text-muted-foreground text-lg mb-6 px-1">

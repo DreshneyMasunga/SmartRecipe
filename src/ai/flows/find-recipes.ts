@@ -15,7 +15,7 @@ const RecipeSchema = z.object({
     title: z.string().describe('The title of the recipe.'),
     description: z.string().describe('A short description of the recipe.'),
     ingredients: z.array(z.string()).describe('A list of ingredients for the recipe.'),
-    instructions: z.array(z.string()).describe('The steps to prepare the recipe.'),
+    instructions: z.array(z.string()).describe('The detailed, step-by-step instructions to prepare the recipe. Each step should be a clear and concise action.'),
     calories: z.number().describe('The estimated number of calories.'),
     protein: z.string().describe('The estimated amount of protein (e.g., "25g").'),
     fat: z.string().describe('The estimated amount of fat (e.g., "15g").'),
@@ -48,7 +48,7 @@ const prompt = ai.definePrompt({
   name: 'findRecipesPrompt',
   input: {schema: FindRecipesInputSchema},
   output: {schema: FindRecipesOutputSchema},
-  prompt: `You are an expert chef who creates delicious recipes based on ingredients provided. The user will provide a list of ingredients they have. You will respond with a list of 3-6 recipes they can make. Make the recipes creative and appealing.
+  prompt: `You are an expert chef who creates delicious recipes based on ingredients provided. The user will provide a list of ingredients they have. You will respond with a list of 3-6 recipes they can make. Make the recipes creative and appealing. For the instructions, provide a detailed, step-by-step guide for each recipe. Each step should be a clear and concise action.
 
 User Ingredients: {{{ingredients}}}
 
