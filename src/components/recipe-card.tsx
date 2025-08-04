@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Utensils, Zap, Flame, Wheat, Leaf, Star, Clock, ChefHat } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from './ui/separator';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -14,9 +15,9 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
   const getDietIcon = (diet: string) => {
-    if (diet.toLowerCase().includes('vegan')) return <Leaf className="w-4 h-4 mr-1 text-green-400" />;
-    if (diet.toLowerCase().includes('vegetarian')) return <Leaf className="w-4 h-4 mr-1 text-green-400" />;
-    if (diet.toLowerCase().includes('gluten free')) return <Wheat className="w-4 h-4 mr-1 text-yellow-600" />;
+    if (diet.toLowerCase().includes('vegan')) return <Leaf className="w-4 h-4 mr-1.5 text-green-400" />;
+    if (diet.toLowerCase().includes('vegetarian')) return <Leaf className="w-4 h-4 mr-1.5 text-green-400" />;
+    if (diet.toLowerCase().includes('gluten-free')) return <Wheat className="w-4 h-4 mr-1.5 text-yellow-600" />;
     return null;
   }
   
@@ -36,18 +37,18 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
                 data-ai-hint={recipe.image}
               />
                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-               <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-background/70 backdrop-blur-sm px-3 py-1 rounded-full">
+               <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-primary/20">
                  <Star className="w-5 h-5 text-primary" fill="currentColor" />
                  <span className="text-white font-bold text-lg">{recipe.likes}</span>
                </div>
-            </div>
-            <div className="p-4">
-              <CardTitle className="text-xl leading-tight font-headline">{recipe.title}</CardTitle>
-              <CardDescription className="mt-2 text-muted-foreground line-clamp-2">{recipe.description}</CardDescription>
+               <div className="absolute bottom-0 p-4">
+                <CardTitle className="text-2xl text-white leading-tight font-headline">{recipe.title}</CardTitle>
+               </div>
             </div>
           </CardHeader>
-          <CardContent className="flex-grow p-4 pt-0">
-            <div className="grid grid-cols-2 gap-4 text-sm text-muted-foreground">
+          <CardContent className="flex-grow p-4">
+            <CardDescription className="text-muted-foreground line-clamp-3">{recipe.description}</CardDescription>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-muted-foreground mt-4">
                 <div className="flex items-center">
                     <Flame className="w-4 h-4 mr-2 text-primary/80" />
                     <span>{recipe.calories} kcal</span>
@@ -67,64 +68,78 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             </div>
           </CardContent>
           <CardFooter className="flex flex-wrap gap-2 p-4 pt-0">
-            {recipe.cuisine.map((c, i) => (
+            {recipe.cuisine.slice(0, 2).map((c, i) => (
               <Badge key={`${c}-${i}`} variant="outline" className="capitalize border-primary/50 text-primary">{c}</Badge>
             ))}
-            {recipe.diets.map((d, i) => (
+            {recipe.diets.slice(0, 2).map((d, i) => (
               <Badge key={`${d}-${i}`} variant="secondary" className="capitalize flex items-center">{getDietIcon(d)}{d}</Badge>
             ))}
           </CardFooter>
         </Card>
       </DialogTrigger>
-      <DialogContent className="max-w-3xl">
-        <ScrollArea className="max-h-[80vh]">
+      <DialogContent className="max-w-4xl">
+        <ScrollArea className="max-h-[90vh]">
         <div className="pr-6">
-            <DialogHeader className="p-0 mb-4">
-              <div className="relative w-full h-64 md:h-80 rounded-lg overflow-hidden mb-6">
-                <Image
-                  src={`https://source.unsplash.com/1200x800/?${encodedImageQuery}`}
-                  alt={recipe.title}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={recipe.image}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-              </div>
-              <DialogTitle className="text-4xl font-headline leading-tight absolute bottom-6 left-6 text-white">{recipe.title}</DialogTitle>
-            </DialogHeader>
+            <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden mb-6">
+              <Image
+                src={`https://source.unsplash.com/1200x800/?${encodedImageQuery}`}
+                alt={recipe.title}
+                fill
+                className="object-cover"
+                data-ai-hint={recipe.image}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            </div>
+            
+            <div className="px-1">
+              <DialogHeader className="mb-6">
+                <DialogTitle className="text-4xl lg:text-5xl font-headline leading-tight">{recipe.title}</DialogTitle>
+                <DialogDescription className="text-muted-foreground text-lg pt-2">
+                    {recipe.description}
+                </DialogDescription>
+              </DialogHeader>
 
-            <DialogDescription className="text-muted-foreground text-lg mb-6 px-1">
-                {recipe.description}
-            </DialogDescription>
-
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
-              <div className="md:col-span-1 space-y-6">
-                <h3 className="text-2xl font-headline flex items-center gap-2"><Utensils className="text-primary"/> Ingredients</h3>
-                <ul className="space-y-2 text-muted-foreground list-disc list-inside bg-secondary/30 p-4 rounded-lg">
-                  {recipe.ingredients.map((ing, i) => <li key={i} className="capitalize">{ing}</li>)}
-                </ul>
-
-                <h3 className="text-2xl font-headline flex items-center gap-2"><ChefHat className="text-primary"/> Cuisine & Diet</h3>
-                <div className="flex flex-wrap gap-2">
-                    {recipe.cuisine.map((c, i) => (
-                      <Badge key={`${c}-${i}`} variant="outline" className="capitalize border-primary/50 text-primary">{c}</Badge>
-                    ))}
-                    {recipe.diets.map((d, i) => (
-                      <Badge key={`${d}-${i}`} variant="secondary" className="capitalize flex items-center">{getDietIcon(d)}{d}</Badge>
-                    ))}
-                </div>
-              </div>
-
-              <div className="md:col-span-2">
-                <h3 className="text-2xl font-headline mb-4 flex items-center gap-2"><Clock className="text-primary"/> Instructions</h3>
-                <ol className="space-y-4">
-                  {recipe.instructions.map((step, i) => (
-                    <li key={i} className="flex gap-4 items-start">
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg mt-1">{i + 1}</div>
-                      <p className="text-muted-foreground flex-1">{step}</p>
-                    </li>
+              <div className="flex flex-wrap gap-2 mb-6">
+                  {recipe.cuisine.map((c, i) => (
+                    <Badge key={`${c}-${i}`} variant="outline" className="capitalize border-primary/50 text-primary text-base py-1 px-3">{c}</Badge>
                   ))}
-                </ol>
+                  {recipe.diets.map((d, i) => (
+                    <Badge key={`${d}-${i}`} variant="secondary" className="capitalize flex items-center text-base py-1 px-3">{getDietIcon(d)}{d}</Badge>
+                  ))}
+              </div>
+
+              <Separator className="my-8 bg-primary/10" />
+
+              <div className="grid md:grid-cols-3 gap-x-12 gap-y-8">
+                <div className="md:col-span-1 space-y-8">
+                  <div>
+                    <h3 className="text-2xl font-headline flex items-center gap-3 mb-4"><Utensils className="text-primary h-7 w-7"/> Ingredients</h3>
+                    <ul className="space-y-2.5 text-muted-foreground list-disc list-inside bg-secondary/30 p-6 rounded-lg border border-primary/10">
+                      {recipe.ingredients.map((ing, i) => <li key={i} className="capitalize text-base">{ing}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-headline flex items-center gap-3 mb-4"><ChefHat className="text-primary h-7 w-7"/> Nutrition</h3>
+                      <div className="space-y-2 text-muted-foreground bg-secondary/30 p-6 rounded-lg border border-primary/10">
+                          <div className="flex justify-between items-center text-base"><span>Calories:</span> <span className="font-bold text-foreground">{recipe.calories} kcal</span></div>
+                          <div className="flex justify-between items-center text-base"><span>Protein:</span> <span className="font-bold text-foreground">{recipe.protein}</span></div>
+                          <div className="flex justify-between items-center text-base"><span>Fat:</span> <span className="font-bold text-foreground">{recipe.fat}</span></div>
+                          <div className="flex justify-between items-center text-base"><span>Carbs:</span> <span className="font-bold text-foreground">{recipe.carbs}</span></div>
+                      </div>
+                  </div>
+                </div>
+
+                <div className="md:col-span-2">
+                  <h3 className="text-2xl font-headline mb-6 flex items-center gap-3"><Clock className="text-primary h-7 w-7"/> Instructions</h3>
+                  <ol className="space-y-6">
+                    {recipe.instructions.map((step, i) => (
+                      <li key={i} className="flex gap-4 items-start">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl mt-1 ring-4 ring-primary/20">{i + 1}</div>
+                        <p className="text-muted-foreground flex-1 text-base leading-relaxed pt-2">{step}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
             </div>
           </div>
